@@ -7,9 +7,9 @@
 
 | 版本 | 说明 | 文件 | 大小 | SHA256 |
 | --- | --- | --- | --- | --- |
-| 安装版 | 带安装向导，装到系统里，可在应用列表找到 | [下载](https://aka.doubaocdn.com/s/EbTDdSZLXS) | 536,144 B | `d45297bcca19e7ac3bbf7914e1fd76da92afcd60d01925df09294ed43e206bb1` |
-| 商店版 | 给商店上架用的同源版本 | [下载](https://aka.doubaocdn.com/s/6xharF32we) | 536,144 B | `fe6736e96d3da6f0a9d7ab2f08bfa5292a976b404b71e1eccf72c4501bb57f93` |
-| U 盘绿色包 | 解压即用，不写注册表 | [下载](https://aka.doubaocdn.com/s/KFQzYRMdgk) | 494,789 B | `f38f2f79dbd89a1ad1d246d751a51e7603934517fd4c26d04c64151d6ef7119c` |
+| 安装版 | 带安装向导，装到系统里，可在应用列表找到 | 在 文件 中下载 | 536,144 B | `d45297bcca19e7ac3bbf7914e1fd76da92afcd60d01925df09294ed43e206bb1` |
+| 商店版 | 给商店上架用的同源版本 | 在 文件 中下载 | 536,144 B | `fe6736e96d3da6f0a9d7ab2f08bfa5292a976b404b71e1eccf72c4501bb57f93` |
+| U 盘绿色包 | 解压即用，不写注册表 | 在 文件 中下载 | 494,789 B | `f38f2f79dbd89a1ad1d246d751a51e7603934517fd4c26d04c64151d6ef7119c` |
 
 下载后请先算一遍哈希，和上表对不上就是被改过的包：
 

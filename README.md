@@ -13,9 +13,15 @@
 
 | 版本 | 说明 | 文件 | 大小 | SHA256 |
 | --- | --- | --- | --- | --- |
-| 安装版 | 带安装向导，装到系统里，可在应用列表找到 | 在仓库中下载 | 637,520 B | `56dbe4db868dfbc69f7d17b1eeb9e0242d801ea52f146f6238dfa5b9be5c06ce` |
-| U 盘系统版 | 解压到 U 盘即用，不写注册表 | 在仓库中下载 | 592,759 B | `10021fd81d9bd13340d051f69d944c37ccfb316ba633273214ca510a35b8f8b3` |
-| 低误报版 | 不混淆、不加密字符串、不自签名，杀软误报率最低 | 在仓库中下载 | 489,310 B | `285ad4f10bd74e6cd8f8d1abc2d24b2161a73b1682610ebd307dbe26267127b5` |
+| 安装版 | 带安装向导，装到系统里，可在应用列表找到 | [Release 页下载](https://github.com/Wenxing312/Wenxing-Tools/releases/latest) | 637,520 B | `56dbe4db868dfbc69f7d17b1eeb9e0242d801ea52f146f6238dfa5b9be5c06ce` |
+| U 盘系统版 | 解压到 U 盘即用，不写注册表 | [Release 页下载](https://github.com/Wenxing312/Wenxing-Tools/releases/latest) | 592,759 B | `10021fd81d9bd13340d051f69d944c37ccfb316ba633273214ca510a35b8f8b3` |
+| 低误报版 | 不混淆、不加密字符串、不自签名，杀软误报率最低 | [Release 页下载](https://github.com/Wenxing312/Wenxing-Tools/releases/latest) | 489,310 B | `285ad4f10bd74e6cd8f8d1abc2d24b2161a73b1682610ebd307dbe26267127b5` |
+
+官方下载入口：https://github.com/Wenxing312/Wenxing-Tools/releases/latest
+国内备用直链（CDN，速度快但地址可能随批次变化）：
+- 安装版 `https://aka.doubaocdn.com/s/790f43vcU5`
+- U 盘版 `https://aka.doubaocdn.com/s/LUY95xxIeF`
+- 低误报版 `https://aka.doubaocdn.com/s/y9IA7cJ86d`
 
 不再提供微软商店版，但您仍能从仓库中下载 v1.0.zw 旧版本的 Store 版。
 
@@ -92,9 +98,15 @@ Author: Zhou Shuyi (independent developer), Wenxing Deling Studio · Version `v1
 
 | Edition | What it is | File | Size | SHA256 |
 | --- | --- | --- | --- | --- |
-| Setup | Guided installer, registers the app so it shows up in your app list | Download from this repository | 637,520 B | `56dbe4db868dfbc69f7d17b1eeb9e0242d801ea52f146f6238dfa5b9be5c06ce` |
-| USB portable | Unzip to a USB stick and run, writes nothing to the registry | Download from this repository | 592,759 B | `10021fd81d9bd13340d051f69d944c37ccfb316ba633273214ca510a35b8f8b3` |
-| Low false-positive | No obfuscation, no encrypted strings, no self-signing; lowest antivirus false-positive rate | Download from this repository | 489,310 B | `285ad4f10bd74e6cd8f8d1abc2d24b2161a73b1682610ebd307dbe26267127b5` |
+| Setup | Guided installer, registers the app so it shows up in your app list | [Download from Release](https://github.com/Wenxing312/Wenxing-Tools/releases/latest) | 637,520 B | `56dbe4db868dfbc69f7d17b1eeb9e0242d801ea52f146f6238dfa5b9be5c06ce` |
+| USB portable | Unzip to a USB stick and run, writes nothing to the registry | [Download from Release](https://github.com/Wenxing312/Wenxing-Tools/releases/latest) | 592,759 B | `10021fd81d9bd13340d051f69d944c37ccfb316ba633273214ca510a35b8f8b3` |
+| Low false-positive | No obfuscation, no encrypted strings, no self-signing; lowest antivirus false-positive rate | [Download from Release](https://github.com/Wenxing312/Wenxing-Tools/releases/latest) | 489,310 B | `285ad4f10bd74e6cd8f8d1abc2d24b2161a73b1682610ebd307dbe26267127b5` |
+
+Official download page: https://github.com/Wenxing312/Wenxing-Tools/releases/latest
+Mainland China mirror (CDN, faster but the links may change per batch):
+- Setup: `https://aka.doubaocdn.com/s/790f43vcU5`
+- USB portable: `https://aka.doubaocdn.com/s/LUY95xxIeF`
+- Low false-positive: `https://aka.doubaocdn.com/s/y9IA7cJ86d`
 
 The Microsoft Store edition is no longer published, but the v1.0.zw Store build is still available from this repository.
 

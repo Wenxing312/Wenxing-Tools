@@ -9,6 +9,8 @@
 一个给 Windows 用的「一体式小工具箱」（启动时自动提权，一次 UAC 之后不再问）：装软件、修驱动、清残留、看硬件、管进程、开服务器、部署本地 AI、改系统设置、升级系统，全都塞进一个单文件程序里。
 作者：周书逸（独立开发者），文星是德灵 WenxingDeling 工作室 · 版本 `v1.1.zw`
 
+产品主页：https://wenxing312.github.io/Wenxing-Tools/ （版本、功能与下载入口一页看完）
+
 ### 下载
 
 | 版本 | 说明 | 文件 | 大小 | SHA256 |
@@ -93,6 +95,8 @@ Get-FileHash .\WenxingTools_Setup_v1.1.zw.exe -Algorithm SHA256
 An all-in-one toolbox for Windows that elevates itself at launch, so you see exactly one UAC prompt and never again. Install software, fix drivers, clean leftovers, inspect hardware, manage processes, run servers, deploy local AI models, tweak system settings and upgrade Windows, all packed into one single-file program.
 
 Author: Zhou Shuyi (independent developer), Wenxing Deling Studio · Version `v1.1.zw`
+
+Product page: https://wenxing312.github.io/Wenxing-Tools/ (overview, features and download entry on one page)
 
 ### Download
 

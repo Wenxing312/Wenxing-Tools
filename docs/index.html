@@ -8,8 +8,6 @@
 <style>
 :root{
   --ink:#0E1B2E;
-  --ink-2:#13243C;
-  --ink-3:#1B3150;
   --cyan:#3DD6E8;
   --cyan-dim:rgba(61,214,232,.14);
   --text:#E8EEF7;
@@ -30,7 +28,6 @@ body{
 }
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-/* 导航 */
 header{
   position:sticky;top:0;z-index:50;
   background:rgba(14,27,46,.82);
@@ -48,8 +45,13 @@ nav{display:flex;align-items:center;gap:18px;height:64px}
 nav .spacer{flex:1}
 nav a.nav-link{color:var(--text-2);text-decoration:none;font-size:14px;padding:6px 2px}
 nav a.nav-link:hover{color:var(--text)}
+.lang-btn{
+  border:1px solid rgba(61,214,232,.35);background:rgba(61,214,232,.08);
+  color:var(--cyan);font-size:13px;padding:5px 13px;border-radius:999px;
+  cursor:pointer;font-family:inherit;transition:background .15s ease;
+}
+.lang-btn:hover{background:rgba(61,214,232,.18)}
 
-/* 首屏 */
 .hero{padding:84px 0 64px}
 .tag{
   display:inline-flex;align-items:center;gap:8px;
@@ -57,10 +59,7 @@ nav a.nav-link:hover{color:var(--text)}
   background:var(--cyan-dim);border:1px solid rgba(61,214,232,.28);
   padding:5px 12px;border-radius:999px;
 }
-h1{
-  font-size:clamp(34px,6vw,58px);line-height:1.1;margin:22px 0 8px;
-  letter-spacing:-.5px;font-weight:800;
-}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:22px 0 8px;letter-spacing:-.5px;font-weight:800}
 h1 span{color:var(--cyan)}
 .sub-en{color:var(--text-2);font-size:15px;letter-spacing:.4px}
 .lede{margin:22px 0 0;max-width:620px;font-size:17px;color:#C9D6E6}
@@ -76,7 +75,6 @@ h1 span{color:var(--cyan)}
 .btn-ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
 .meta{margin-top:18px;font-size:13px;color:var(--text-2)}
 
-/* 卡片区 */
 section{padding:26px 0 6px}
 .section-title{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 22px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -92,7 +90,6 @@ section{padding:26px 0 6px}
   color:var(--cyan);font-size:15px;margin-bottom:14px;
 }
 
-/* 下载表 */
 .dl{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
 .dl th,.dl td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .dl th{color:var(--text-2);font-weight:500;font-size:12.5px;letter-spacing:.04em}
@@ -106,10 +103,7 @@ section{padding:26px 0 6px}
   font-size:13.5px;color:#BED3E6;
 }
 
-footer{
-  margin-top:64px;padding:30px 0 46px;border-top:1px solid var(--line);
-  font-size:13px;color:var(--text-2);
-}
+footer{margin-top:64px;padding:30px 0 46px;border-top:1px solid var(--line);font-size:13px;color:var(--text-2)}
 footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer a{color:var(--text-2);text-decoration:none}
 footer a:hover{color:var(--cyan)}
@@ -117,6 +111,7 @@ footer a:hover{color:var(--cyan)}
 @media (max-width:640px){
   .hero{padding:56px 0 40px}
   nav .nav-link{display:none}
+  .dl th:nth-child(4),.dl td:nth-child(4){display:none}
 }
 </style>
 </head>
@@ -127,9 +122,10 @@ footer a:hover{color:var(--cyan)}
     <nav>
       <div class="brand"><span class="mark">W</span><span>Wenxing Tools</span></div>
       <span class="spacer"></span>
-      <a class="nav-link" href="#features">功能</a>
-      <a class="nav-link" href="#download">下载</a>
+      <a class="nav-link" href="#features" data-zh="功能" data-en="Features">功能</a>
+      <a class="nav-link" href="#download" data-zh="下载" data-en="Download">下载</a>
       <a class="nav-link" href="https://github.com/Wenxing312/Wenxing-Tools">GitHub</a>
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
     </nav>
   </div>
 </header>
@@ -137,18 +133,20 @@ footer a:hover{color:var(--cyan)}
 <main class="wrap">
 
   <div class="hero">
-    <span class="tag">v1.1.zw · 已发布</span>
-    <h1>把 Windows 收拾干净的<br><span>一站式工具箱</span></h1>
-    <div class="sub-en">Wenxing Tools — an all-in-one desktop toolkit for Windows</div>
-    <p class="lede">
-      19 个功能页，从装软件、修驱动，到清垃圾、看硬件、玩本地 AI。
-      单个 exe，免安装即用，界面克制，不做多余的事。
+    <span class="tag" data-zh="v1.1.zw · 已发布" data-en="v1.1.zw · Released">v1.1.zw · 已发布</span>
+    <h1>
+      <span class="i18n-zh">把 Windows 收拾干净的<br><em style="color:var(--cyan);font-style:normal">一站式工具箱</em></span>
+      <span class="i18n-en" hidden>One toolbox that<br><em style="color:var(--cyan);font-style:normal">cleans up Windows</em></span>
+    </h1>
+    <div class="sub-en" data-zh="Wenxing Tools —— 面向 Windows 的全能桌面工具箱" data-en="Wenxing Tools — an all-in-one desktop toolkit for Windows">Wenxing Tools —— 面向 Windows 的全能桌面工具箱</div>
+    <p class="lede" data-zh="19 个功能页，从装软件、修驱动，到清垃圾、看硬件、玩本地 AI。单个 exe，免安装即用，界面克制，不做多余的事。" data-en="19 pages, from installing software and fixing drivers to cleaning junk, inspecting hardware and running local AI. One single exe, portable, restrained interface, no bloat.">
+      19 个功能页，从装软件、修驱动，到清垃圾、看硬件、玩本地 AI。单个 exe，免安装即用，界面克制，不做多余的事。
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest">立即下载 · Download</a>
-      <a class="btn btn-ghost" href="#features">看看能做什么</a>
+      <a class="btn btn-primary" href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest" data-zh="立即下载 · Download" data-en="Download now">立即下载 · Download</a>
+      <a class="btn btn-ghost" href="#features" data-zh="看看能做什么" data-en="See what's inside">看看能做什么</a>
     </div>
-    <div class="meta">支持 Windows 10 / 11 · 安装版约 620 KB · 便携版免安装</div>
+    <div class="meta" data-zh="支持 Windows 10 / 11 · 安装版约 620 KB · 便携版免安装" data-en="Windows 10 / 11 · setup ≈ 620 KB · portable, no install">支持 Windows 10 / 11 · 安装版约 620 KB · 便携版免安装</div>
   </div>
 
   <section id="features">
@@ -156,55 +154,60 @@ footer a:hover{color:var(--cyan)}
     <div class="grid">
       <div class="card">
         <div class="ico">↓</div>
-        <h3>软件与驱动</h3>
-        <p>常用软件集中安装、驱动体检与本地驱动包安装，装系统后一键补齐。</p>
+        <h3 data-zh="软件与驱动" data-en="Software &amp; drivers">软件与驱动</h3>
+        <p data-zh="常用软件集中安装、驱动体检与本地驱动包安装，装完系统一键补齐。" data-en="Batch-install common apps, scan for missing drivers, install driver packs — everything a fresh system needs.">常用软件集中安装、驱动体检与本地驱动包安装，装完系统一键补齐。</p>
       </div>
       <div class="card">
         <div class="ico">◎</div>
-        <h3>硬件与系统</h3>
-        <p>硬件配置、系统信息、磁盘管理、任务管理，参数一目了然。</p>
+        <h3 data-zh="硬件与系统" data-en="Hardware &amp; system">硬件与系统</h3>
+        <p data-zh="硬件配置、系统信息、磁盘管理、任务管理，参数一目了然。" data-en="Hardware specs, system info, disk and task management — the numbers at a glance.">硬件配置、系统信息、磁盘管理、任务管理，参数一目了然。</p>
       </div>
       <div class="card">
         <div class="ico">✦</div>
-        <h3>系统优化</h3>
-        <p>垃圾清理、启动项、计划任务、网络诊断，几秒钟完成日常维护。</p>
+        <h3 data-zh="系统优化" data-en="Optimization">系统优化</h3>
+        <p data-zh="垃圾清理、启动项、计划任务、网络诊断，几秒钟完成日常维护。" data-en="Junk cleanup, startup items, scheduled tasks, network diagnostics — daily maintenance in seconds.">垃圾清理、启动项、计划任务、网络诊断，几秒钟完成日常维护。</p>
       </div>
       <div class="card">
         <div class="ico">⌘</div>
-        <h3>进阶工具</h3>
-        <p>格式转换、编程环境、本地 AI 模型部署、内网服务，重度用户也够用。</p>
+        <h3 data-zh="进阶工具" data-en="Advanced tools">进阶工具</h3>
+        <p data-zh="格式转换、编程环境、本地 AI 模型部署、内网服务，重度用户也够用。" data-en="Format conversion, dev environments, local AI deployment, LAN servers — enough for power users.">格式转换、编程环境、本地 AI 模型部署、内网服务，重度用户也够用。</p>
       </div>
     </div>
   </section>
 
   <section id="download">
-    <p class="section-title">Download · 下载</p>
+    <p class="section-title" data-zh="Download · 下载" data-en="Download">Download · 下载</p>
     <table class="dl">
       <thead>
-        <tr><th>版本</th><th>说明</th><th class="size">大小</th><th>入口</th></tr>
+        <tr>
+          <th data-zh="版本" data-en="Edition">版本</th>
+          <th data-zh="说明" data-en="What it is">说明</th>
+          <th class="size" data-zh="大小" data-en="Size">大小</th>
+          <th data-zh="入口" data-en="Get it">入口</th>
+        </tr>
       </thead>
       <tbody>
         <tr>
-          <td><span>安装版</span></td>
-          <td><span>推荐。带欢迎界面与卸载，适合长期使用</span></td>
+          <td><span data-zh="安装版" data-en="Setup">安装版</span></td>
+          <td><span data-zh="推荐。带欢迎界面与卸载，适合长期使用" data-en="Recommended. Welcome screen and uninstaller, for long-term use">推荐。带欢迎界面与卸载，适合长期使用</span></td>
           <td class="size">637 KB</td>
-          <td><a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest">Release 页下载</a></td>
+          <td><a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest" data-zh="Release 页下载" data-en="Download from Release">Release 页下载</a></td>
         </tr>
         <tr>
-          <td><span>U 盘便携版</span></td>
-          <td><span>免安装，解压即用，可放 U 盘随身带</span></td>
+          <td><span data-zh="U 盘便携版" data-en="USB portable">U 盘便携版</span></td>
+          <td><span data-zh="免安装，解压即用，可放 U 盘随身带" data-en="No install, unzip and run, fits on a USB stick">免安装，解压即用，可放 U 盘随身带</span></td>
           <td class="size">593 KB</td>
-          <td><a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest">Release 页下载</a></td>
+          <td><a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest" data-zh="Release 页下载" data-en="Download from Release">Release 页下载</a></td>
         </tr>
         <tr>
-          <td><span>低误报版</span></td>
-          <td><span>代码形态更保守，被安全软件误杀概率更低</span></td>
+          <td><span data-zh="低误报版" data-en="Low false-positive">低误报版</span></td>
+          <td><span data-zh="代码形态更保守，被安全软件误杀概率更低" data-en="More conservative build, far less likely to be flagged by antivirus">代码形态更保守，被安全软件误杀概率更低</span></td>
           <td class="size">489 KB</td>
-          <td><a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest">Release 页下载</a></td>
+          <td><a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest" data-zh="Release 页下载" data-en="Download from Release">Release 页下载</a></td>
         </tr>
       </tbody>
     </table>
-    <div class="note">
+    <div class="note" data-zh="官方下载入口为 GitHub Release 页，永久有效。国内网络访问不畅时，可用仓库 README 中的备用直链（可能过期，建议优先用 Release 页）。" data-en="The official entry is the GitHub Release page, permanent. If GitHub is slow in your region, the mirror links in the README are a fallback (they may expire; prefer the Release page).">
       官方下载入口为 GitHub Release 页，永久有效。国内网络访问不畅时，可用仓库 README 中的备用直链（可能过期，建议优先用 Release 页）。
     </div>
   </section>
@@ -216,13 +219,51 @@ footer a:hover{color:var(--cyan)}
     <div class="row">
       <span>© 2026 Wenxing Tools · 文星工具箱</span>
       <span>
-        <a href="https://github.com/Wenxing312/Wenxing-Tools">源码仓库</a> ·
-        <a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest">版本发布</a> ·
-        <a href="https://github.com/Wenxing312/Wenxing-Tools/blob/main/LICENSE">许可协议</a>
+        <a href="https://github.com/Wenxing312/Wenxing-Tools" data-zh="源码仓库" data-en="Repository">源码仓库</a> ·
+        <a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest" data-zh="版本发布" data-en="Releases">版本发布</a> ·
+        <a href="https://github.com/Wenxing312/Wenxing-Tools/blob/main/LICENSE" data-zh="许可协议" data-en="License">许可协议</a>
       </span>
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('langBtn');
+  var nodes = document.querySelectorAll('[data-zh][data-en]');
+  var zhBlocks = document.querySelectorAll('.i18n-zh');
+  var enBlocks = document.querySelectorAll('.i18n-en');
+
+  function apply(lang){
+    var en = lang === 'en';
+    nodes.forEach(function(el){
+      var v = en ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+      if (v !== null) el.textContent = v;
+    });
+    zhBlocks.forEach(function(el){ el.hidden = en; });
+    enBlocks.forEach(function(el){ el.hidden = !en; });
+    btn.textContent = en ? '中文' : 'EN';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    document.title = en ? 'Wenxing Tools v1.1.zw · all-in-one Windows toolbox' : 'Wenxing Tools · 文星工具箱 v1.1.zw';
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', en
+      ? 'Wenxing Tools - an all-in-one desktop toolbox for Windows: software install, driver management, system optimization, local AI and 19 pages in one exe.'
+      : 'Wenxing Tools —— Windows 一站式桌面工具箱，集成软件安装、驱动管理、系统优化、本地 AI 等 19 个功能页。');
+    try { localStorage.setItem('wt_lang', lang); } catch(e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem('wt_lang'); } catch(e) {}
+  if (!saved) {
+    saved = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  }
+  apply(saved);
+
+  btn.addEventListener('click', function(){
+    apply((document.documentElement.lang === 'en') ? 'zh' : 'en');
+  });
+})();
+</script>
 
 </body>
 </html>

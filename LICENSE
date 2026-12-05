@@ -14,13 +14,21 @@ Copyright (c) 2026 Zhou Shuyi / WenxingDeling Studio. All Rights Reserved.
    别人的“原创作品”。
 3. 抽掉或伪造「关于」页里的版权、构建指纹、文件校验信息，冒充官方发布。
 4. 以本软件的名义承接付费服务、发布任何形式的“官方修改版”。
+5. 获取、复制、传播、公开本软件的源代码，或把反编译得到的代码再发布。
+   本项目不公开源代码，官方发布内容仅限编译后的程序包；作者从未授权任何人
+   公开或分发源码。
 
-三、免责
+三、发布范围
+本仓库与本项目的所有发布渠道，只提供编译好的程序包（安装版 / U 盘系统版 /
+低误报版）。不提供源码包，也不提供源码下载地址。任何以“源码包”“源码仓库”
+名义流传的文件都不是官方发布物。
+
+四、免责
 本软件按“现状”提供，作者不对使用过程中造成的任何数据损失或系统问题承担责任。
 凡涉及删除、格式化、结束进程、改注册表的功能，界面上都会先说明影响范围，
 由使用者自己确认后才执行。
 
-四、其他
+五、其他
 本条款中文版为准；如需授权（商用、二次开发、合作），请联系作者取得书面许可。
 
 ---
@@ -30,3 +38,6 @@ You may download, use and freely pass on the unmodified complete package.
 You may NOT modify, reverse-engineer and redistribute altered builds, sell it,
 bundle it commercially, or remove/forge the copyright, build fingerprint and
 integrity information shown in the About page, without written permission.
+The source code is not published: obtain, copy, redistribute or publish the
+source code (including decompiled code) is not permitted. Official releases are
+compiled packages only.

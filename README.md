@@ -1,85 +1,75 @@
 # Wenxing Tools · Wenxing-Office-Collection
 
-一个给 Windows 11 用的「一体式小工具箱」：装软件、修驱动、清残留、看硬件、管进程、分区和网络，全都塞进一个单文件程序里。
-作者：周书逸（初一生），文星是德灵 WenxingDeling 工作室 · 版本 `v1.0.zw`
-
-*An all-in-one little toolbox for Windows 11: installing software, repairing drivers, cleaning leftovers, checking hardware, managing processes, partitioning and networking — all packed into a single-file program.*
-*Author: Zhou Shuyi (a first-year middle schooler), WenxingDeling Studio · Version `v1.0.zw`*
+一个给 Windows 用的「一体式小工具箱」（启动时自动提权，一次 UAC 之后不再问）：装软件、修驱动、清残留、看硬件、管进程、开服务器、部署本地 AI、改系统设置、升级系统，全都塞进一个单文件程序里。
+作者：周书逸（独立开发者），文星是德灵 WenxingDeling 工作室 · 版本 `v1.1.zw`
 
 ## 下载
 
-*Downloads*
-
 | 版本 | 说明 | 文件 | 大小 | SHA256 |
 | --- | --- | --- | --- | --- |
-| 安装版 | 带安装向导，装到系统里，可在应用列表找到 | 在 文件 中下载 | 536,144 B | `d45297bcca19e7ac3bbf7914e1fd76da92afcd60d01925df09294ed43e206bb1` |
-| 商店版 | 给商店上架用的同源版本 | 在 文件 中下载 | 536,144 B | `fe6736e96d3da6f0a9d7ab2f08bfa5292a976b404b71e1eccf72c4501bb57f93` |
-| U 盘绿色包 | 解压即用，不写注册表 | 在 文件 中下载 | 494,789 B | `f38f2f79dbd89a1ad1d246d751a51e7603934517fd4c26d04c64151d6ef7119c` |
+| 安装版 | 带安装向导，装到系统里，可在应用列表找到 | [下载](https://aka.doubaocdn.com/s/790f43vcU5) | 637,520 B | `56dbe4db868dfbc69f7d17b1eeb9e0242d801ea52f146f6238dfa5b9be5c06ce` |
+| U 盘系统版 | 解压到 U 盘即用，不写注册表 | [下载](https://aka.doubaocdn.com/s/LUY95xxIeF) | 592,759 B | `10021fd81d9bd13340d051f69d944c37ccfb316ba633273214ca510a35b8f8b3` |
+| 低误报版 | 不混淆、不加密字符串、不自签名，杀软误报率最低 | [下载](https://aka.doubaocdn.com/s/y9IA7cJ86d) | 489,310 B | `285ad4f10bd74e6cd8f8d1abc2d24b2161a73b1682610ebd307dbe26267127b5` |
 
-*English:*
-
-| Version | Description | File | Size | SHA256 |
-| --- | --- | --- | --- | --- |
-| Installer | Comes with a setup wizard, installs into the system and shows up in the app list | Download from Files | 536,144 B | `d45297bcca19e7ac3bbf7914e1fd76da92afcd60d01925df09294ed43e206bb1` |
-| Store build | Same source build, prepared for Store submission | Download from Files | 536,144 B | `fe6736e96d3da6f0a9d7ab2f08bfa5292a976b404b71e1eccf72c4501bb57f93` |
-| USB portable | Extract and run, no registry writes | Download from Files | 494,789 B | `f38f2f79dbd89a1ad1d246d751a51e7603934517fd4c26d04c64151d6ef7119c` |
+不再提供微软商店版，旧的商店版链接已作废。
 
 下载后请先算一遍哈希，和上表对不上就是被改过的包：
 
-*After downloading, compute the hash first — if it doesn't match the table above, the file has been modified:*
-
 ```powershell
-Get-FileHash .\WenxingTools_Setup_v1.0.zw.exe -Algorithm SHA256
+Get-FileHash .\WenxingTools_Setup_v1.1.zw.exe -Algorithm SHA256
 ```
 
 ## 怎么验是不是官方包
 
-*How to verify it's an official build*
-
 打开程序 → 左侧「关于」，底部会显示两行：
 
-*Open the app → "About" on the left panel; two lines are shown at the bottom:*
-
-- **构建指纹**：安装版/绿色包 `6F3F44FE`，商店版 `7435DF89`
-  <br>*Build fingerprint: `6F3F44FE` for the installer / portable build, `7435DF89` for the Store build*
+- **构建指纹**：本批（v1.1.zw）`61009B76`（低误报版 `15C72789`）
 - **文件校验**：显示「与登记值一致，是官方包」才是原包；显示「与登记值不符，可能被改动过」说明 exe 被替换过
-  <br>*File check: only "Matches the registered value — official build" means an original package; "Does not match — the file may have been modified" means the exe has been swapped*
+
+## v1.1.zw 更新了什么
+
+- **系统设置扩到 318 项**：12 个分类里 78 项改为直接读写注册表（开关 / 下拉 / 「− 数字 +」步进），点了立刻生效；其余 240 项仍是系统页面入口，可跨类搜索
+- **内网穿透四路**：Cloudflare 临时隧道、Cloudflare 固定域名、frp 公共节点（内置 7 个 afrp.net 预设 + 节点自检，支持 tcp/udp）、ngrok 免费固定地址
+- **启动自动提权**：整个进程只弹一次 UAC，改 HKLM 的设置项不再逐项要权限（不想提权可传 `--noelevate`）
+- **低误报构建**：新增 `-Clean` 构建，不混淆、不加密字符串、不自签名，专治 360 一类启发式误报
+- **关于页的「本版更新」修好了**：以前 changelog 没打进发布包，那行一直显示旧文案，现在按 `data\changelog.txt` 实时显示
 
 ## 它有什么
 
-*What it does*
-
-- **软件安装**：常用软件勾选即装、所有软件实时清单、软件更新一页过关
-  <br>*Software install: tick common apps and they install, live list of all software, software updates all on one page*
+- **软件安装**：67 个常用软件勾选即装、所有软件实时清单、软件更新一页过关；中文名也能搜
 - **驱动管理**：扫本机设备，缺驱动列出来，能装的一键装，也能装本地驱动包
-  <br>*Driver manager: scans local devices, lists the missing drivers, installs usable ones in one click, and can install local driver packages too*
 - **程序管理**：卸载 + 清残留 + 清注册表索引，运行中的也能强制删
-  <br>*Program manager: uninstall + clean leftovers + clean registry entries; running programs can be force-removed as well*
 - **任务管理**：进程内存/CPU 占用、结束进程树、右键查文件位置
-  <br>*Task manager: per-process memory / CPU usage, kill process trees, right-click to reveal the file location*
-- **硬件配置 / 系统信息**：CPU、内存、显卡、磁盘、主板一次看全
-  <br>*Hardware / System info: CPU, memory, GPU, disks and motherboard all at a glance*
+- **硬件配置 / 系统信息**：CPU、内存、显卡、磁盘、主板一次看全（进页前已后台预热，不用等）
 - **磁盘管理**：分区、盘符、文件系统、容量；大文件扫描可按 100 MB / 500 MB / 1 GB 分档，还能一键复制清单
-  <br>*Disk manager: partitions, drive letters, file systems, capacity; large-file scan can filter at 100 MB / 500 MB / 1 GB and copy the whole list in one click*
-- **系统优化**：体检 / 查杀 / 内存 + 启动项管理（禁用只是移走，随时能启用回来）
-  <br>*System optimization: health check / malware scan / memory plus Start-up manager (disabling only moves the entry away, it can be re-enabled anytime)*
-- **网络共享 / 网络加速 / 急速下载**：Wi-Fi 热点、DNS 实测切换、多线程断点续传
-  <br>*Network sharing / Network boost / Fast download: Wi-Fi hotspot, measured DNS switching, multi-threaded downloads with resume*
+- **系统优化**：体检 / 查杀 / 内存 + 启动项管理；体检提醒可换行、分「需要处理 / 建议看一下」
+- **网络**：加速体检、热点共享、局域网互传（带传输进度动画）、急速下载，四合一
+- **本地 AI**：一键或详细部署 Ollama 模型，按内存与显存自动选档，模型只下到本机
+- **服务器**：用这台电脑开我的世界（Java/基岩）、网站、远程主机，文件放哪个盘、服务器名自己定
+- **内网穿透（四种，都不用自有域名）**：① Cloudflare 临时隧道（免注册，地址会变）② Cloudflare 固定域名（要自己域名）③ frp 公共节点（内置 7 个 afrp.net 免注册节点，支持 tcp/udp，我的世界联机用这个，带节点自检）④ ngrok 免费固定地址（免费账号送 1 个永久域名，重启不变）；断了自动重连，配置自动记住
+- **系统设置**：12 个分类共 318 项，其中 **78 项可直接改真值**（开关/下拉/加减，读写注册表，点了就生效，不是跳转），其余 240 项是系统页面入口；左栏可跨类搜索；另有蓝牙管理、屏幕比例一键优化
+- **系统升级（真执行）**：一键升级（官方安装助手，保留文件）、用 ISO 静默就地升级、一键换系统（保留文件 / 清空，走 systemreset）、备份个人文件；升级进度 live 跟 setupact.log
 - **格式转换**：按文件头认真实格式，图片/表格/文本/压缩包直转
-  <br>*Format conversion: detects the real format from the file header; images / spreadsheets / text / archives convert directly*
 
 支持中文、英文、德文、法文、西班牙文、俄文、日文、阿拉伯文、希腊文、文言文十种界面语言。
 
-*Ten interface languages: Chinese, English, German, French, Spanish, Russian, Japanese, Arabic, Greek and Classical Chinese.*
+## 系统要求
+
+- Windows 7 / 8 / 8.1 / 10 / 11，一个安装包通吃：安装时自动检测系统版本，写进 `data\winver.txt`，主程序按它选运行分支。
+- 需要 .NET Framework 4.0 以上（Win8 起系统自带）。Win7 上玻璃主题会自动关掉。
+- 系统版本号读注册表，不依赖程序清单，老系统上不会被认错。
 
 ## 版权
-
-*Copyright*
 
 版权所有 © 2026 周书逸 · 文星是德灵 WenxingDeling 工作室，**保留所有权利**。
 允许下载使用、原样转发完整原包；禁止修改后再发布、改名换壳、冒充官方、商业售卖。
 完整条款见仓库里的 [LICENSE](LICENSE)。
 
-*Copyright © 2026 Zhou Shuyi · WenxingDeling Studio. **All rights reserved.***
-*Downloading and using it, and passing on the complete unmodified package, are allowed; republishing modified builds, renaming or repackaging them, impersonating the official release, or selling them are not.*
-*See [LICENSE](LICENSE) in this repository for the full terms.*
+## 被杀软报毒怎么办
+
+这软件没买代码签名证书，又是「启动就要管理员 + 会下载 cloudflared/ngrok/frpc + 改注册表」的工具，360、火绒这类看重行为的引擎很容易先判可疑（QVM 启发式）。本机 Windows Defender 扫混淆版和干净版都是 `found no threats`，但各家判定标准不一样。
+
+- **换低误报版**：`WenxingTools_v1.1.zw_clean.zip` 是不混淆、不加密字符串、不自签名的构建，误报率明显更低，功能完全一样。
+- **就地加白**：360 弹窗时选「信任此程序」；已经被隔离就去「恢复区」恢复，再把整个文件夹（不只是 exe，还有 `data\`、`apps\`、`servers\`）加进信任区。
+- **提交误报**：360 的「可疑文件上报」/ open.soft.360.cn，一般 1–3 个工作日入库。注意每次重新打包哈希都会变，新包需要重新报一次。
+- **学校机房**：如果装的是 360 天擎企业版，学生端通常没权限加白，这种情况只能找机房管理员，或者用教师机/WinPE 环境跑。

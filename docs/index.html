@@ -40,8 +40,8 @@ header{
 nav{display:flex;align-items:center;gap:18px;height:64px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.3px}
 .brand-logo{
-  width:34px;height:34px;display:block;
-  filter:drop-shadow(0 4px 12px rgba(61,214,232,.35));
+  width:34px;height:34px;display:block;border-radius:9px;
+  filter:drop-shadow(0 3px 9px rgba(0,0,0,.4));
 }
 nav .spacer{flex:1}
 nav a.nav-link{color:var(--text-2);text-decoration:none;font-size:14px;padding:6px 2px}
@@ -102,6 +102,21 @@ section{padding:26px 0 6px}
   margin-top:16px;padding:14px 16px;border-radius:12px;
   background:rgba(61,214,232,.07);border:1px solid rgba(61,214,232,.2);
   font-size:13.5px;color:#BED3E6;
+}
+
+.studio{
+  margin-top:34px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;
+  padding:34px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+}
+.studio img{width:230px;max-width:42%;height:auto;display:block;flex:0 0 auto}
+.studio .body{flex:1 1 300px;min-width:240px}
+.studio h2{margin:0 0 4px;font-size:20px;font-weight:700;letter-spacing:.2px}
+.studio .en{font-size:12px;letter-spacing:.24em;color:var(--cyan);margin-bottom:12px}
+.studio p{margin:0;font-size:14.5px;color:var(--text-2)}
+@media (max-width:640px){
+  .studio{gap:22px;padding:24px}
+  .studio img{width:170px;max-width:60%}
 }
 
 footer{margin-top:64px;padding:30px 0 46px;border-top:1px solid var(--line);font-size:13px;color:var(--text-2)}
@@ -213,6 +228,17 @@ footer a:hover{color:var(--cyan)}
     </div>
   </section>
 
+  <section id="studio">
+    <div class="studio">
+      <img src="studio-logo.png" alt="文星德灵工作室 WENXING DELING 标志">
+      <div class="body">
+        <h2 data-zh="关于文星德灵工作室" data-en="About WENXING DELING">关于文星德灵工作室</h2>
+        <div class="en">WENXING DELING</div>
+        <p data-zh="文星德灵是一个独立的小工作室，只做 Windows 上真正用得上的工具。文星工具箱是我们的作品，功能全部免费使用，不注册账号、不需要登录。" data-en="WENXING DELING is a small independent studio focused on genuinely useful Windows utilities. Wenxing Tools is what we build: every feature is free to use, with no account and no sign-in.">文星德灵是一个独立的小工作室，只做 Windows 上真正用得上的工具。文星工具箱是我们的作品，功能全部免费使用，不注册账号、不需要登录。</p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -220,7 +246,7 @@ footer a:hover{color:var(--cyan)}
     <div class="row">
       <span>© 2026 Wenxing Tools · 文星工具箱</span>
       <span>
-        <a href="https://github.com/Wenxing312/Wenxing-Tools" data-zh="源码仓库" data-en="Repository">源码仓库</a> ·
+        <a href="https://github.com/Wenxing312/Wenxing-Tools" data-zh="项目仓库" data-en="Repository">项目仓库</a> ·
         <a href="https://github.com/Wenxing312/Wenxing-Tools/releases/latest" data-zh="版本发布" data-en="Releases">版本发布</a> ·
         <a href="https://github.com/Wenxing312/Wenxing-Tools/blob/main/LICENSE" data-zh="许可协议" data-en="License">许可协议</a>
       </span>

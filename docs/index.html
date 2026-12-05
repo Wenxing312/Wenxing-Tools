@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wenxing Tools · 文星工具箱 v1.1.zw</title>
+<link rel="icon" type="image/png" sizes="64x64" href="logo-64.png">
+<link rel="icon" type="image/png" sizes="128x128" href="logo-128.png">
+<link rel="apple-touch-icon" href="logo-512.png">
 <meta name="description" content="Wenxing Tools —— Windows 一站式桌面工具箱，集成软件安装、驱动管理、系统优化、本地 AI 等 19 个功能页。">
 <style>
 :root{
@@ -35,12 +38,10 @@ header{
   border-bottom:1px solid var(--line);
 }
 nav{display:flex;align-items:center;gap:18px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
-.mark{
-  width:30px;height:30px;border-radius:9px;
-  background:linear-gradient(145deg,var(--cyan),#1E9FB4);
-  display:grid;place-items:center;color:var(--ink);font-size:15px;font-weight:800;
-  box-shadow:0 6px 18px rgba(61,214,232,.28);
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.3px}
+.brand-logo{
+  width:34px;height:34px;display:block;
+  filter:drop-shadow(0 4px 12px rgba(61,214,232,.35));
 }
 nav .spacer{flex:1}
 nav a.nav-link{color:var(--text-2);text-decoration:none;font-size:14px;padding:6px 2px}
@@ -120,7 +121,7 @@ footer a:hover{color:var(--cyan)}
 <header>
   <div class="wrap">
     <nav>
-      <div class="brand"><span class="mark">W</span><span>Wenxing Tools</span></div>
+      <div class="brand"><img class="brand-logo" src="logo-64.png" srcset="logo-128.png 2x" width="34" height="34" alt="Wenxing Tools 标志"><span>Wenxing Tools</span></div>
       <span class="spacer"></span>
       <a class="nav-link" href="#features" data-zh="功能" data-en="Features">功能</a>
       <a class="nav-link" href="#download" data-zh="下载" data-en="Download">下载</a>
